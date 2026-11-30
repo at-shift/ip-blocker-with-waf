@@ -3,7 +3,7 @@
 # Agent-authored translation, reviewed against the English catalog and plugin usage.
 msgid ""
 msgstr ""
-"Project-Id-Version: atshift IP Blocker 1.0.3\n"
+"Project-Id-Version: atshift IP Blocker 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atshift-ip-blocker\n"
 "POT-Creation-Date: 2026-10-28T09:47:11+00:00\n"
 "PO-Revision-Date: 2026-10-28 00:00+0000\n"
@@ -92,9 +92,8 @@ msgstr "미리 보기를 저장할 수 없습니다."
 msgid "Plugin views"
 msgstr "플러그인 화면"
 
-#: includes/class-admin.php:172
-msgid "WAF observations"
-msgstr "WAF 관측 기록"
+msgid "Security observations"
+msgstr "보안 기록"
 
 #: includes/class-admin.php:172
 msgid "Server blocks"
@@ -125,9 +124,8 @@ msgstr "코드 삽입"
 msgid "Mail header injection"
 msgstr "메일 헤더 삽입"
 
-#: includes/class-admin.php:204
-msgid "Local WAF records"
-msgstr "로컬 WAF 기록"
+msgid "Local security records"
+msgstr "이 사이트의 보안 기록"
 
 #: includes/class-admin.php:206
 msgid "Source"
@@ -303,9 +301,8 @@ msgstr "이 주소가 CDN/프록시 또는 공유 서비스 주소가 아니라 
 msgid "Apply server changes"
 msgstr "서버 변경 적용"
 
-#: includes/class-admin.php:278
-msgid "Read existing WAF logs"
-msgstr "기존 WAF 로그 읽기"
+msgid "Read existing security logs"
+msgstr "기존 보안 로그 읽기"
 
 #: includes/class-admin.php:279
 msgid "Raw IPs are read locally only when an administrator views the records. Provider logs are never modified. URLs, payloads, cookies and user accounts are not read."
@@ -493,9 +490,8 @@ msgstr "파일 변경 시도는 끝났지만 SDN 측정은 중단된 상태입�
 msgid "Unsupported log source."
 msgstr "지원하지 않는 로그 출처입니다."
 
-#: includes/class-sources.php:66
-msgid "The selected WAF is not active."
-msgstr "선택한 WAF가 활성화되어 있지 않습니다."
+msgid "The selected provider is not active."
+msgstr "선택한 제공자 플러그인이 활성화되지 않았습니다."
 
 #: includes/class-sources.php:73
 msgid "The provider log table is unavailable."
@@ -565,3 +561,36 @@ msgstr "3. 확인 및 적용"
 #: includes/class-admin.php
 msgid "I can recover if WordPress becomes unreachable by replacing .htaccess with the backup file through my hosting control panel or SFTP."
 msgstr "저는 WordPress에 접속할 수 없게 되어도 호스팅 제어판이나 SFTP를 통해 .htaccess를 백업 파일로 교체하여 복구할 수 있습니다."
+
+msgid "Login history"
+msgstr "로그인 기록"
+
+msgid "Lockout requests"
+msgstr "잠금 중 요청"
+
+msgid "Login failed"
+msgstr "로그인 실패"
+
+msgid "Login disabled"
+msgstr "로그인 비활성화"
+
+msgid "Invalid username"
+msgstr "유효하지 않은 사용자 이름"
+
+msgid "Passkey login failed"
+msgstr "패스키 로그인 실패"
+
+msgid "Passkey required"
+msgstr "패스키 필요"
+
+msgid "Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded."
+msgstr "로그인 실패와 비활성화 기록을 따로 집계합니다. 비활성화에는 인증 정책에 따른 거부가 포함될 수 있으며, 무차별 대입 공격의 증거는 아닙니다. 성공 및 알 수 없는 결과는 제외합니다."
+
+msgid "Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs."
+msgstr "지원되는 로그인 실패 작업만 결과별로 집계합니다. 로그인 성공, 로그아웃 및 알 수 없는 작업은 제외합니다. 실패는 입력 실수일 수도 있으며 자동으로 차단하지 않습니다."
+
+msgid "Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections."
+msgstr "횟수는 잠금 중에 기록된 요청 수이며 잠금 결정 횟수가 아닙니다. 로그인 실패나 WAF 탐지 횟수에 더하지 않습니다."
+
+msgid "WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined."
+msgstr "WAF, 로그인 기록 및 잠금 중 요청은 별도 출처입니다. 읽으려는 출처를 각각 활성화하세요. 출처별 횟수는 합산하지 않습니다."

@@ -3,7 +3,7 @@
 # Agent-authored translation, reviewed against the English catalog and plugin usage.
 msgid ""
 msgstr ""
-"Project-Id-Version: atshift IP Blocker 1.0.3\n"
+"Project-Id-Version: atshift IP Blocker 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atshift-ip-blocker\n"
 "POT-Creation-Date: 2026-10-28T09:47:11+00:00\n"
 "PO-Revision-Date: 2026-10-28 00:00+0000\n"
@@ -92,9 +92,8 @@ msgstr "Pratinjau tidak dapat disimpan."
 msgid "Plugin views"
 msgstr "Tampilan plugin"
 
-#: includes/class-admin.php:172
-msgid "WAF observations"
-msgstr "Pengamatan WAF"
+msgid "Security observations"
+msgstr "Catatan keamanan"
 
 #: includes/class-admin.php:172
 msgid "Server blocks"
@@ -125,9 +124,8 @@ msgstr "Injeksi kode"
 msgid "Mail header injection"
 msgstr "Injeksi header email"
 
-#: includes/class-admin.php:204
-msgid "Local WAF records"
-msgstr "Catatan WAF lokal"
+msgid "Local security records"
+msgstr "Catatan keamanan situs ini"
 
 #: includes/class-admin.php:206
 msgid "Source"
@@ -303,9 +301,8 @@ msgstr "Saya telah memverifikasi bahwa alamat ini adalah IP klien, bukan alamat 
 msgid "Apply server changes"
 msgstr "Terapkan perubahan server"
 
-#: includes/class-admin.php:278
-msgid "Read existing WAF logs"
-msgstr "Baca log WAF yang sudah ada"
+msgid "Read existing security logs"
+msgstr "Baca log keamanan yang tersedia"
 
 #: includes/class-admin.php:279
 msgid "Raw IPs are read locally only when an administrator views the records. Provider logs are never modified. URLs, payloads, cookies and user accounts are not read."
@@ -493,9 +490,8 @@ msgstr "Upaya perubahan berkas telah selesai, tetapi pengukuran SDN tetap terput
 msgid "Unsupported log source."
 msgstr "Sumber log tidak didukung."
 
-#: includes/class-sources.php:66
-msgid "The selected WAF is not active."
-msgstr "WAF yang dipilih tidak aktif."
+msgid "The selected provider is not active."
+msgstr "Penyedia yang dipilih tidak aktif."
 
 #: includes/class-sources.php:73
 msgid "The provider log table is unavailable."
@@ -565,3 +561,36 @@ msgstr "3. Konfirmasi dan terapkan"
 #: includes/class-admin.php
 msgid "I can recover if WordPress becomes unreachable by replacing .htaccess with the backup file through my hosting control panel or SFTP."
 msgstr "Jika WordPress tidak dapat diakses, saya dapat memulihkan akses dengan mengganti .htaccess menggunakan berkas cadangan melalui panel kontrol hosting saya atau SFTP."
+
+msgid "Login history"
+msgstr "Riwayat login"
+
+msgid "Lockout requests"
+msgstr "Permintaan selama penguncian"
+
+msgid "Login failed"
+msgstr "Login gagal"
+
+msgid "Login disabled"
+msgstr "Login dinonaktifkan"
+
+msgid "Invalid username"
+msgstr "Nama pengguna tidak valid"
+
+msgid "Passkey login failed"
+msgstr "Login dengan kunci sandi gagal"
+
+msgid "Passkey required"
+msgstr "Kunci sandi diperlukan"
+
+msgid "Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded."
+msgstr "Login yang gagal dan dinonaktifkan dihitung secara terpisah. Login yang dinonaktifkan dapat mencakup penolakan karena kebijakan autentikasi; hal ini tidak membuktikan serangan brute force. Hasil berhasil dan tidak dikenal dikecualikan."
+
+msgid "Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs."
+msgstr "Hanya tindakan login gagal yang didukung yang dihitung berdasarkan hasilnya. Login berhasil, logout, dan tindakan tidak dikenal dikecualikan. Kegagalan dapat disebabkan oleh kesalahan pengetikan; tidak ada pemblokiran otomatis."
+
+msgid "Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections."
+msgstr "Jumlah menunjukkan permintaan yang dicatat selama penguncian, bukan jumlah keputusan penguncian. Jumlah ini tidak ditambahkan ke kegagalan login atau deteksi WAF."
+
+msgid "WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined."
+msgstr "WAF, riwayat login, dan permintaan selama penguncian adalah sumber terpisah. Aktifkan setiap sumber yang ingin dibaca; jumlahnya tidak pernah digabungkan."

@@ -4,17 +4,21 @@ Tags: security, firewall, ip, access-control
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Review existing WAF IP records and manually manage Apache server blocks with backups, previews and rollback checks.
+Review existing security IP records and manually manage Apache server blocks with backups, previews and rollback checks.
 
 == Description ==
 
 This administrator-only tool reads bounded CloudSecure or Wordfence log records. Repeated candidates default to 30 records of the same classification from the same IP within a rolling ten-minute window. Different classifications are never combined; a candidate still needs manual review. Source reads and .htaccess editing are separate opt-ins, disabled by default. It is not a WAF, does not detect attacks, and never automatically blocks an IP based on its count.
 
 Provider plugin pages: [CloudSecure WP Security](https://wordpress.org/plugins/cloudsecure-wp-security/) and [Wordfence](https://wordpress.org/plugins/wordfence/).
+
+WAF detections, CloudSecure login history, Wordfence login history and Wordfence lockout requests are independent opt-in sources. Existing WAF opt-ins do not enable login reads. Failed and disabled CloudSecure results are kept separate. Wordfence imports supported failed-login actions (including invalid usernames and passkey refusals) separately from lockedOut requests. Successful logins, logouts, unknown results and generic blocks are excluded. Sources and result types are never summed to reach the repeat threshold; an isolated failure is not a candidate.
+
+Disabled logins can include authentication policy refusals, not just repeated failures. Lockout counts represent requests recorded as locked out, not the number of lockout decisions. These observations do not prove an attack or identify an attacker. Logging settings, retention and supported provider schemas determine what is available. This plugin adds no login collection hooks or automatic blocking.
 
 Apache 2.4, single-site WordPress and a same-directory site home are required for file editing. Select exact public IPs, review a preview, download the original file and confirm independent hosting/SFTP access before applying. The plugin preserves unrelated .htaccess bytes and manages only its own conditional-denial section.
 
@@ -42,6 +46,14 @@ It never independently trusts forwarding headers. Only use server editing when A
 Yes. With Semantic Deterrence 0.1.8 or later, responses and experiment assignment stay enabled during manual IP blocking. An opaque local measurement revision protects overlapping undecided windows: they are classified as rate_limited (indeterminate), never as deterrence success. No IP or WAF record is copied to SDN. Older SDN versions still refuse changes while responses or observation windows are active. Interrupted changes require explicit measurement recovery after a site health check.
 
 == Changelog ==
+
+= 1.1.0 =
+* Add independent, initially disabled CloudSecure login history, Wordfence login history and Wordfence lockout-request sources. Existing WAF opt-ins never enable these new reads.
+* Keep WAF detections, failed logins, disabled logins, invalid usernames, passkey failures/refusals and lockout requests in separate source/result groups. Do not add them together to cross the repeat threshold.
+* Exclude successful logins, logouts, unknown results and generic blocks. Explain that authentication-policy refusals and input mistakes are not proof of an attack, and lockout-request counts are not distinct lockout decisions.
+* Preserve manual refresh, bounded reads of the latest 10,000 rows and 200 groups, rolling time windows, protected IPs, administrator permissions and manual backup/confirmation safeguards. Read no usernames, account IDs, passwords, URLs, payloads or User-Agent values.
+* Rename the observations screen to cover all security sources and translate the new labels, independent source controls and explanations in all 15 interface languages.
+* Add source isolation, privacy, opt-in, real-SQL and responsive UI verification while preserving the SDN measurement protections and both distribution update paths.
 
 = 1.0.4 =
 * Confirmed compatibility with WordPress 7.2 and PHP 8.6.

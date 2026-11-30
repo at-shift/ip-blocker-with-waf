@@ -2,7 +2,7 @@
 
 ![atshift IP Blocker icon](assets/wordpress-org/icon-128x128.png)
 
-**WordPress.org distribution, version 1.0.3.** The approved plugin name, directory, entry file and text domain use **atshift IP Blocker / atshift-ip-blocker**. This release includes the latest GitHub pilot's SDN coexistence features and 15 interface languages, while retaining the reviewed input, nonce and file-transaction protections.
+**WordPress.org distribution.** The approved plugin name, directory, entry file and text domain use **atshift IP Blocker / atshift-ip-blocker**. The shared core includes SDN coexistence and 15 interface languages, while retaining the reviewed input, nonce and file-transaction protections. Version 1.1.0 adds separately enabled login-history and lockout sources. Existing WAF opt-ins do not enable the new sources; select them in Connections & safety after updating.
 
 Existing `ipbw_*` settings, backups and legacy managed-file markers are intentionally retained. Releases contain two builds from the same core: `atshift-ip-blocker.zip` uses WordPress.org updates, while `ip-blocker-with-waf.zip` preserves the original GitHub installation path and checksum-verified GitHub updater for existing users. The compatibility updater lives outside `wordpress-plugin/` and is added only by `bin/build-github.sh`; it never enters the WordPress.org ZIP. Do not activate both packages together.
 
@@ -21,7 +21,7 @@ Existing WAFs may record hundreds of repeat requests from one address. This plug
 - Administrator-only screens and actions (`manage_options`), including direct URLs and backup downloads.
 - Exact public IPv4/IPv6 only, at most 50 managed IPs. No hostnames, ranges, masked IPs or private/reserved addresses.
 - Protects the current `REMOTE_ADDR`, `SERVER_ADDR`, and explicitly configured IPs from selection. Never trusts forwarding headers on its own.
-- WAF reads and server editing are separate opt-ins, both disabled initially.
+- Each WAF/login/lockout source and server editing have independent opt-ins, all disabled initially.
 - English source strings and complete bundled catalogs for Japanese, Spanish (`es_ES`), German (`de_DE`), French (`fr_FR`), Brazilian Portuguese (`pt_BR`), Italian (`it_IT`), Russian (`ru_RU`), Dutch (`nl_NL`), Simplified Chinese (`zh_CN`), Polish (`pl_PL`), Turkish (`tr_TR`), Indonesian (`id_ID`), Traditional Chinese/Taiwan (`zh_TW`) and Korean (`ko_KR`). The interface follows the current WordPress user's locale.
 
 The tested provider sources are CloudSecure 1.4.18 and Wordfence 9.0.2. Their internal schemas are not public compatibility contracts. SiteGuard login histories are not general WAF logs; BBQ has no built-in historical IP log; NinjaFirewall may mask IPs. These adapters are deliberately not included in this first version.
@@ -48,6 +48,22 @@ A PHP process can terminate after replacement but before verification or rollbac
 The independent download remains mandatory: Recovery history requires access to WordPress, which may be unavailable after a server configuration error. Confirm that the download was saved locally. To recover through the hosting control panel or SFTP, rename the downloaded `.txt` backup to `.htaccess` and replace the file in the site's WordPress directory.
 
 Deactivation or uninstall does **not** remove server blocks or recovery data. Remove the managed section before uninstalling if the blocks are no longer required. To clean up after server recovery, remove the plugin's `ipbw_settings`, `ipbw_backups`, `ipbw_write_lock` options and expired `ipbw_*` transients through a trusted database administration tool. Never remove another plugin's records.
+
+## Login History And Lockout Requests
+
+In addition to the existing WAF sources, Connections & safety offers three independent, initially disabled sources:
+
+| Source | Retained records read | Separate result groups |
+| --- | --- | --- |
+| CloudSecure WP Security — Login history | `cloudsecurewp_login_log`: IP, login time and status | Failed (`2`), disabled (`3`) |
+| Wordfence — Login history | `wfLogins`: IP, timestamp and supported action, filtered by `fail = 1` | Login failure, invalid username, passkey failure, passkey required |
+| Wordfence — Lockout requests | `wfHits`: IP, timestamp and exact `lockedOut` action | Requests recorded as locked out |
+
+Enable each desired source explicitly. Existing WAF opt-ins never enable login reads. The source selector displays one source at a time. Neither sources nor different outcomes are added together to reach the candidate threshold. A single failure remains below threshold; use Include below-threshold groups to inspect it. Successful logins, logouts, unknown statuses/actions and generic blocks are excluded. Other authentication mechanisms not recorded under these supported actions are not imported.
+
+CloudSecure's disabled status is not proof of a brute-force attack: it can also reflect authentication policy, including XML-RPC refusal under two-factor authentication. Wordfence lockout counts describe requests tagged as locked out, not distinct lockout decisions or unique attackers. Retained rows may overlap in time with other sources; there is deliberately no combined total. An authentication refusal or a mistyped username alone is not proof of malicious intent.
+
+All sources retain the same administrator-only, manual refresh, latest-10,000-row bound, 200-group limit and existing rolling-window threshold. Availability depends on the provider's active plugin, schema, logging configuration and retention. These are read-only adapters, not new login monitors. Usernames, account IDs, passwords and User-Agent fields are never returned to IP Blocker. No login or lockout records are sent outside the site. Existing manual preview, backup, protected-IP checks and SDN measurement safeguards apply unchanged.
 
 ## Privacy And Load
 
@@ -83,6 +99,7 @@ The older GitHub distribution has a different installation directory and entry f
 
 ```sh
 php tests/run.php
+php tests/logins.php
 php tests/updater.php
 find wordpress-plugin tests -name '*.php' -print0 | xargs -0 -n1 php -l
 bash bin/build.sh /tmp/atshift-ip-blocker-package

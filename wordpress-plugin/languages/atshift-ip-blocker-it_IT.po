@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: atshift IP Blocker 1.0.3\n"
+"Project-Id-Version: atshift IP Blocker 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atshift-ip-"
 "blocker\n"
 "POT-Creation-Date: 2026-10-28T09:33:54+00:00\n"
@@ -110,9 +110,8 @@ msgstr "Impossibile salvare l'anteprima."
 msgid "Plugin views"
 msgstr "Schermate del plugin"
 
-#: includes/class-admin.php:172
-msgid "WAF observations"
-msgstr "Osservazioni WAF"
+msgid "Security observations"
+msgstr "Registri di sicurezza"
 
 #: includes/class-admin.php:172
 msgid "Server blocks"
@@ -142,9 +141,8 @@ msgstr "Iniezione di codice"
 msgid "Mail header injection"
 msgstr "Iniezione nelle intestazioni email"
 
-#: includes/class-admin.php:204
-msgid "Local WAF records"
-msgstr "Registrazioni WAF locali"
+msgid "Local security records"
+msgstr "Registri di sicurezza di questo sito"
 
 #: includes/class-admin.php:206
 msgid "Source"
@@ -360,9 +358,8 @@ msgstr ""
 msgid "Apply server changes"
 msgstr "Applica le modifiche al server"
 
-#: includes/class-admin.php:278
-msgid "Read existing WAF logs"
-msgstr "Leggi i log WAF esistenti"
+msgid "Read existing security logs"
+msgstr "Leggi i registri di sicurezza esistenti"
 
 #: includes/class-admin.php:279
 msgid ""
@@ -669,9 +666,8 @@ msgstr ""
 msgid "Unsupported log source."
 msgstr "Origine dei log non supportata."
 
-#: includes/class-sources.php:66
-msgid "The selected WAF is not active."
-msgstr "Il WAF selezionato non è attivo."
+msgid "The selected provider is not active."
+msgstr "Il fornitore selezionato non è attivo."
 
 #: includes/class-sources.php:73
 msgid "The provider log table is unavailable."
@@ -742,3 +738,36 @@ msgstr "3. Conferma e applica"
 #: includes/class-admin.php
 msgid "I can recover if WordPress becomes unreachable by replacing .htaccess with the backup file through my hosting control panel or SFTP."
 msgstr "Se WordPress diventa irraggiungibile, posso ripristinare l’accesso sostituendo .htaccess con il file di backup tramite il pannello di controllo del mio hosting o tramite SFTP."
+
+msgid "Login history"
+msgstr "Cronologia degli accessi"
+
+msgid "Lockout requests"
+msgstr "Richieste durante il blocco"
+
+msgid "Login failed"
+msgstr "Accesso non riuscito"
+
+msgid "Login disabled"
+msgstr "Accesso disabilitato"
+
+msgid "Invalid username"
+msgstr "Nome utente non valido"
+
+msgid "Passkey login failed"
+msgstr "Accesso con passkey non riuscito"
+
+msgid "Passkey required"
+msgstr "Passkey richiesta"
+
+msgid "Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded."
+msgstr "Gli accessi non riusciti e quelli disabilitati vengono conteggiati separatamente. Quelli disabilitati possono includere rifiuti dovuti ai criteri di autenticazione; non dimostrano un attacco di forza bruta. I risultati riusciti e sconosciuti sono esclusi."
+
+msgid "Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs."
+msgstr "Vengono conteggiate per risultato solo le azioni di accesso non riuscite supportate. Gli accessi riusciti, le disconnessioni e le azioni sconosciute sono esclusi. Gli errori possono essere di digitazione; non viene effettuato alcun blocco automatico."
+
+msgid "Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections."
+msgstr "I conteggi rappresentano le richieste registrate durante il blocco, non il numero di decisioni di blocco. Non vengono sommati agli accessi non riusciti o ai rilevamenti del WAF."
+
+msgid "WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined."
+msgstr "WAF, cronologia degli accessi e richieste durante il blocco sono fonti separate. Abilita ogni fonte che desideri leggere; i conteggi non vengono mai sommati."

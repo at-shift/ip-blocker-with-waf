@@ -23,7 +23,7 @@ class IP_Blocker_WAF_Admin {
 	public static function settings() {
 		$raw = get_option( self::SETTINGS, array() );
 		$raw = is_array( $raw ) ? $raw : array();
-		$sources = is_array( $raw['sources'] ?? null ) ? array_intersect( array_keys( IP_Blocker_WAF_Sources::providers() ), $raw['sources'] ) : array();
+		$sources = is_array( $raw['sources'] ?? null ) ? array_values( array_intersect( array_keys( IP_Blocker_WAF_Sources::providers() ), $raw['sources'] ) ) : array();
 		return array( 'sources' => $sources, 'editing' => '1' === ( $raw['editing'] ?? '0' ), 'protected' => is_string( $raw['protected'] ?? null ) ? substr( $raw['protected'], 0, 6000 ) : '', 'threshold' => in_array( $raw['threshold'] ?? 0, array( 20, 30, 50, 100 ), true ) ? $raw['threshold'] : 30, 'minutes' => in_array( $raw['minutes'] ?? 0, array( 5, 10, 30 ), true ) ? $raw['minutes'] : 10 );
 	}
 
@@ -170,7 +170,7 @@ class IP_Blocker_WAF_Admin {
 		?><div class="wrap ipbw-wrap">
 			<header class="ipbw-header"><h1><span class="dashicons dashicons-shield" aria-hidden="true"></span> atshift IP Blocker</h1><span class="ipbw-badge">v<?php echo esc_html( IP_BLOCKER_WAF_VERSION ); ?></span></header>
 			<nav class="ipbw-nav" aria-label="<?php esc_attr_e( 'Plugin views', 'atshift-ip-blocker' ); ?>">
-				<?php foreach ( array( 'observations' => __( 'WAF observations', 'atshift-ip-blocker' ), 'rules' => __( 'Server blocks', 'atshift-ip-blocker' ), 'connections' => __( 'Connections & safety', 'atshift-ip-blocker' ) ) as $key => $label ) : ?>
+				<?php foreach ( array( 'observations' => __( 'Security observations', 'atshift-ip-blocker' ), 'rules' => __( 'Server blocks', 'atshift-ip-blocker' ), 'connections' => __( 'Connections & safety', 'atshift-ip-blocker' ) ) as $key => $label ) : ?>
 					<a href="<?php echo esc_url( self::url( $key ) ); ?>" <?php if ( $tab === $key ) { echo 'aria-current="page"'; } ?>><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
 			</nav>
@@ -193,7 +193,7 @@ class IP_Blocker_WAF_Admin {
 		return __( 'For optional CloudSecure / BBQ reference observations in Semantic Deterrence, open Semantic Deterrence → Settings → Advanced Settings → External WAF Reference Observations, select Enable external WAF integration, and save settings. IP blocking works independently of this setting.', 'atshift-ip-blocker' );
 	}
 	private static function classification( $kind ) {
-		$labels = array( 'SQL injection' => __( 'SQL injection', 'atshift-ip-blocker' ), 'Cross-site scripting' => __( 'Cross-site scripting', 'atshift-ip-blocker' ), 'OS command injection' => __( 'OS command injection', 'atshift-ip-blocker' ), 'Code injection' => __( 'Code injection', 'atshift-ip-blocker' ), 'Mail header injection' => __( 'Mail header injection', 'atshift-ip-blocker' ) );
+		$labels = array( 'SQL injection' => __( 'SQL injection', 'atshift-ip-blocker' ), 'Cross-site scripting' => __( 'Cross-site scripting', 'atshift-ip-blocker' ), 'OS command injection' => __( 'OS command injection', 'atshift-ip-blocker' ), 'Code injection' => __( 'Code injection', 'atshift-ip-blocker' ), 'Mail header injection' => __( 'Mail header injection', 'atshift-ip-blocker' ), 'Login failed' => __( 'Login failed', 'atshift-ip-blocker' ), 'Login disabled' => __( 'Login disabled', 'atshift-ip-blocker' ), 'Invalid username' => __( 'Invalid username', 'atshift-ip-blocker' ), 'Passkey login failed' => __( 'Passkey login failed', 'atshift-ip-blocker' ), 'Passkey required' => __( 'Passkey required', 'atshift-ip-blocker' ), 'Lockout requests' => __( 'Lockout requests', 'atshift-ip-blocker' ) );
 		return $labels[$kind] ?? $kind;
 	}
 	private static function button( $label, $icon = 'arrow-right-alt2', $name = '' ) { ?><button class="button button-primary" type="submit" <?php if ( $name ) { echo 'name="' . esc_attr( $name ) . '" value="1"'; } ?>><span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span> <?php echo esc_html( $label ); ?></button><?php }
@@ -208,7 +208,7 @@ class IP_Blocker_WAF_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Exact read-only checkbox flag; no write action is performed.
 		$show_all = '1' === wp_unslash( $_GET['show_all'] ?? '' );
 		$hours = in_array( $hours, array( 24, 168, 720 ), true ) ? $hours : 24;
-		?><section class="ipbw-section"><h2><?php esc_html_e( 'Local WAF records', 'atshift-ip-blocker' ); ?></h2>
+		?><section class="ipbw-section"><h2><?php esc_html_e( 'Local security records', 'atshift-ip-blocker' ); ?></h2>
 		<form method="get" class="ipbw-toolbar"><input type="hidden" name="page" value="atshift-ip-blocker"><input type="hidden" name="tab" value="observations">
 		<label><?php esc_html_e( 'Source', 'atshift-ip-blocker' ); ?> <select name="source"><?php foreach ( $providers as $key => $name ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( $source, $key ); ?>><?php echo esc_html( $name ); ?></option><?php endforeach; ?></select></label>
 		<label><?php esc_html_e( 'Period', 'atshift-ip-blocker' ); ?> <select name="hours"><?php foreach ( array( 24 => __( '24 hours', 'atshift-ip-blocker' ), 168 => __( '7 days', 'atshift-ip-blocker' ), 720 => __( '30 days', 'atshift-ip-blocker' ) ) as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( $hours, $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select></label>
@@ -222,9 +222,16 @@ class IP_Blocker_WAF_Admin {
 		if ( ! $show_all ) { $rows = array_filter( $rows, static function ( $row ) { return $row['candidate']; } ); }
 		/* translators: 1: minimum record count, 2: rolling window duration in minutes. */
 		self::message( sprintf( __( 'Candidate threshold: %1$d records of the same classification from the same IP within any %2$d-minute window in this period. This is not proof of identical payloads or an attack.', 'atshift-ip-blocker' ), $settings['threshold'], $settings['minutes'] ) );
-		self::message( 'cloudsecure' === $source ? __( 'CloudSecure retained detections may include records that were not blocked.', 'atshift-ip-blocker' ) : __( 'Wordfence uses retained blocked:waf records with a valid category. Generic blocks, learning-mode logs and unknown categories are not combined into candidates.', 'atshift-ip-blocker' ) );
+		$source_notes = array(
+			'cloudsecure' => __( 'CloudSecure retained detections may include records that were not blocked.', 'atshift-ip-blocker' ),
+			'wordfence' => __( 'Wordfence uses retained blocked:waf records with a valid category. Generic blocks, learning-mode logs and unknown categories are not combined into candidates.', 'atshift-ip-blocker' ),
+			'cloudsecure_login' => __( 'Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded.', 'atshift-ip-blocker' ),
+			'wordfence_login' => __( 'Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs.', 'atshift-ip-blocker' ),
+			'wordfence_lockout' => __( 'Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections.', 'atshift-ip-blocker' ),
+		);
+		self::message( $source_notes[$source] );
 		$protected = IP_Blocker_WAF_IP_Rules::protected_addresses( $settings['protected'] );
-		// Read the current managed section once; retained WAF records do not prove a server block.
+		// Read the current managed section once; retained security records do not prove a server block.
 		$path = IP_Blocker_WAF_Server::path();
 		$content = is_wp_error( $path ) ? $path : IP_Blocker_WAF_Server_File::read( $path );
 		$state = is_wp_error( $content ) ? $content : IP_Blocker_WAF_IP_Rules::inspect( $content );
@@ -305,7 +312,8 @@ class IP_Blocker_WAF_Admin {
 		<?php $sd_guidance = self::external_waf_guidance( $settings ); if ( '' !== $sd_guidance ) : ?>
 		<p class="ipbw-message"><?php echo esc_html( $sd_guidance ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=atshift-semantic-deterrence-settings' ) ); ?>"><?php esc_html_e( 'Open Semantic Deterrence settings', 'atshift-ip-blocker' ); ?></a></p>
 		<?php endif; ?>
-		<fieldset><legend><?php esc_html_e( 'Read existing WAF logs', 'atshift-ip-blocker' ); ?></legend><?php $plugin_pages = array( 'cloudsecure' => 'https://wordpress.org/plugins/cloudsecure-wp-security/', 'wordfence' => 'https://wordpress.org/plugins/wordfence/' ); ?><?php foreach ( IP_Blocker_WAF_Sources::providers() as $key => $name ) : ?><div class="ipbw-check ipbw-source"><label><input type="checkbox" name="sources[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( in_array( $key, $settings['sources'], true ) ); ?>> <?php echo esc_html( $name ); ?></label> <a href="<?php echo esc_url( $plugin_pages[$key] ); ?>" target="_blank" rel="noopener noreferrer">WordPress.org <span class="dashicons dashicons-external" aria-hidden="true"></span></a></div><?php endforeach; ?></fieldset>
+		<fieldset><legend><?php esc_html_e( 'Read existing security logs', 'atshift-ip-blocker' ); ?></legend><?php foreach ( IP_Blocker_WAF_Sources::providers() as $key => $name ) : ?><?php $plugin_page = 0 === strpos( $key, 'cloudsecure' ) ? 'https://wordpress.org/plugins/cloudsecure-wp-security/' : 'https://wordpress.org/plugins/wordfence/'; ?><div class="ipbw-check ipbw-source"><label><input type="checkbox" name="sources[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( in_array( $key, $settings['sources'], true ) ); ?>> <?php echo esc_html( $name ); ?></label> <a href="<?php echo esc_url( $plugin_page ); ?>" target="_blank" rel="noopener noreferrer">WordPress.org <span class="dashicons dashicons-external" aria-hidden="true"></span></a></div><?php endforeach; ?></fieldset>
+		<p class="ipbw-meta"><?php esc_html_e( 'WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined.', 'atshift-ip-blocker' ); ?></p>
 		<p class="ipbw-meta"><?php esc_html_e( 'Raw IPs are read locally only when an administrator views the records. Provider logs are never modified. URLs, payloads, cookies and user accounts are not read.', 'atshift-ip-blocker' ); ?></p>
 		<div class="ipbw-toolbar"><label><?php esc_html_e( 'Minimum repeat count', 'atshift-ip-blocker' ); ?> <select name="threshold"><?php foreach ( array( 20, 30, 50, 100 ) as $count ) : ?><option value="<?php echo esc_attr( $count ); ?>" <?php selected( $settings['threshold'], $count ); ?>><?php echo esc_html( $count ); ?></option><?php endforeach; ?></select></label><label><?php esc_html_e( 'Window (minutes)', 'atshift-ip-blocker' ); ?> <select name="minutes"><?php foreach ( array( 5, 10, 30 ) as $minutes ) : ?><option value="<?php echo esc_attr( $minutes ); ?>" <?php selected( $settings['minutes'], $minutes ); ?>><?php echo esc_html( $minutes ); ?></option><?php endforeach; ?></select></label></div>
 		<label class="ipbw-label" for="ipbw-protected"><?php esc_html_e( 'Protected IP addresses', 'atshift-ip-blocker' ); ?></label><textarea id="ipbw-protected" name="protected" rows="4" spellcheck="false"><?php echo esc_textarea( $settings['protected'] ); ?></textarea>

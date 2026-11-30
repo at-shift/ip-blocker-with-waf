@@ -3,7 +3,7 @@
 # Agent-authored translation, reviewed against the English catalog and plugin usage.
 msgid ""
 msgstr ""
-"Project-Id-Version: atshift IP Blocker 1.0.3\n"
+"Project-Id-Version: atshift IP Blocker 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atshift-ip-blocker\n"
 "POT-Creation-Date: 2026-10-28T09:47:11+00:00\n"
 "PO-Revision-Date: 2026-10-28 00:00+0000\n"
@@ -92,9 +92,8 @@ msgstr "無法儲存預覽。"
 msgid "Plugin views"
 msgstr "外掛檢視畫面"
 
-#: includes/class-admin.php:172
-msgid "WAF observations"
-msgstr "WAF 觀測紀錄"
+msgid "Security observations"
+msgstr "安全性記錄"
 
 #: includes/class-admin.php:172
 msgid "Server blocks"
@@ -125,9 +124,8 @@ msgstr "程式碼注入"
 msgid "Mail header injection"
 msgstr "郵件標頭注入"
 
-#: includes/class-admin.php:204
-msgid "Local WAF records"
-msgstr "本機 WAF 紀錄"
+msgid "Local security records"
+msgstr "這個網站的安全性記錄"
 
 #: includes/class-admin.php:206
 msgid "Source"
@@ -303,9 +301,8 @@ msgstr "我已確認這些是用戶端 IP，而非 CDN/Proxy 或共用服務的�
 msgid "Apply server changes"
 msgstr "套用伺服器變更"
 
-#: includes/class-admin.php:278
-msgid "Read existing WAF logs"
-msgstr "讀取現有的 WAF 記錄檔"
+msgid "Read existing security logs"
+msgstr "讀取現有的安全性記錄"
 
 #: includes/class-admin.php:279
 msgid "Raw IPs are read locally only when an administrator views the records. Provider logs are never modified. URLs, payloads, cookies and user accounts are not read."
@@ -493,9 +490,8 @@ msgstr "檔案變更嘗試已結束，但 SDN 測量仍處於中斷狀態。請�
 msgid "Unsupported log source."
 msgstr "不支援這個記錄檔來源。"
 
-#: includes/class-sources.php:66
-msgid "The selected WAF is not active."
-msgstr "選取的 WAF 尚未啟用。"
+msgid "The selected provider is not active."
+msgstr "所選來源外掛尚未啟用。"
 
 #: includes/class-sources.php:73
 msgid "The provider log table is unavailable."
@@ -565,3 +561,36 @@ msgstr "3. 確認並套用"
 #: includes/class-admin.php
 msgid "I can recover if WordPress becomes unreachable by replacing .htaccess with the backup file through my hosting control panel or SFTP."
 msgstr "如果 WordPress 無法存取，我能透過主機控制台或 SFTP，使用備份檔案取代 .htaccess 來恢復存取。"
+
+msgid "Login history"
+msgstr "登入歷程"
+
+msgid "Lockout requests"
+msgstr "鎖定期間的請求"
+
+msgid "Login failed"
+msgstr "登入失敗"
+
+msgid "Login disabled"
+msgstr "登入已停用"
+
+msgid "Invalid username"
+msgstr "無效的使用者名稱"
+
+msgid "Passkey login failed"
+msgstr "通行金鑰登入失敗"
+
+msgid "Passkey required"
+msgstr "必須使用通行金鑰"
+
+msgid "Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded."
+msgstr "登入失敗與登入已停用的記錄分別統計。已停用的記錄可能包含因驗證原則而遭拒的請求，並不能證明發生暴力破解攻擊。成功及未知結果均不計入。"
+
+msgid "Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs."
+msgstr "僅依結果統計支援的登入失敗操作。成功登入、登出及未知操作均不計入。失敗也可能是輸入錯誤造成的；不會自動封鎖。"
+
+msgid "Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections."
+msgstr "此處統計的是鎖定期間記錄的請求數，並非決定鎖定的次數。不會與登入失敗次數或WAF偵測次數相加。"
+
+msgid "WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined."
+msgstr "WAF、登入歷程與鎖定期間的請求是獨立的資料來源。請個別啟用需要讀取的來源；各來源的數量不會合併統計。"

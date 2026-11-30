@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: atshift IP Blocker 1.0.3\n"
+"Project-Id-Version: atshift IP Blocker 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atshift-ip-"
 "blocker\n"
 "POT-Creation-Date: 2026-10-28T09:33:54+00:00\n"
@@ -103,9 +103,8 @@ msgstr "プレビューを保存できませんでした。"
 msgid "Plugin views"
 msgstr "プラグインの画面"
 
-#: includes/class-admin.php:172
-msgid "WAF observations"
-msgstr "WAFの検知記録"
+msgid "Security observations"
+msgstr "セキュリティの検知記録"
 
 #: includes/class-admin.php:172
 msgid "Server blocks"
@@ -135,9 +134,8 @@ msgstr "コードインジェクション"
 msgid "Mail header injection"
 msgstr "メールヘッダインジェクション"
 
-#: includes/class-admin.php:204
-msgid "Local WAF records"
-msgstr "このサイトのWAF記録"
+msgid "Local security records"
+msgstr "このサイトのセキュリティ記録"
 
 #: includes/class-admin.php:206
 msgid "Source"
@@ -343,9 +341,8 @@ msgstr ""
 msgid "Apply server changes"
 msgstr "サーバー設定に反映"
 
-#: includes/class-admin.php:278
-msgid "Read existing WAF logs"
-msgstr "既存WAFの記録を読み込む"
+msgid "Read existing security logs"
+msgstr "既存のセキュリティ記録を読み込む"
 
 #: includes/class-admin.php:279
 msgid ""
@@ -638,9 +635,8 @@ msgstr ""
 msgid "Unsupported log source."
 msgstr "対応していない記録の取得元です。"
 
-#: includes/class-sources.php:66
-msgid "The selected WAF is not active."
-msgstr "選択したWAFは有効化されていません。"
+msgid "The selected provider is not active."
+msgstr "選択した取得元のプラグインが有効ではありません。"
 
 #: includes/class-sources.php:73
 msgid "The provider log table is unavailable."
@@ -711,3 +707,36 @@ msgstr "3. 必須事項を確認して反映"
 #: includes/class-admin.php
 msgid "I can recover if WordPress becomes unreachable by replacing .htaccess with the backup file through my hosting control panel or SFTP."
 msgstr "私は、WordPressに接続できなくなった状況の時にサーバーコントロールパネルやSFTPから.htaccessのバックアップファイルを置き換えて復旧できます。"
+
+msgid "Login history"
+msgstr "ログイン履歴"
+
+msgid "Lockout requests"
+msgstr "ロックアウト中のアクセス"
+
+msgid "Login failed"
+msgstr "ログイン失敗"
+
+msgid "Login disabled"
+msgstr "ログイン無効"
+
+msgid "Invalid username"
+msgstr "無効なユーザー名"
+
+msgid "Passkey login failed"
+msgstr "パスキーログイン失敗"
+
+msgid "Passkey required"
+msgstr "パスキー必須による拒否"
+
+msgid "Only failed or disabled logins are counted separately. Disabled can include authentication policy refusals; it does not prove a brute-force attack. Successful and unknown results are excluded."
+msgstr "ログイン失敗と無効を分けて集計します。無効には認証ポリシーによる拒否も含まれ、総当たり攻撃の証拠ではありません。成功と不明な結果は除外します。"
+
+msgid "Only supported failed login actions are counted by result. Successful logins, logouts and unknown actions are excluded. Failures can be input mistakes; no automatic blocking occurs."
+msgstr "対応するログイン失敗の記録だけを結果別に集計します。ログイン成功・ログアウト・不明な処理は除外します。入力ミスの場合もあり、自動で遮断することはありません。"
+
+msgid "Counts are requests recorded during lockout, not the number of lockout decisions. They are not added to login failures or WAF detections."
+msgstr "件数はロックアウト中として記録されたアクセス数で、ロックアウトを決定した回数ではありません。ログイン失敗やWAFの検知件数には加算しません。"
+
+msgid "WAF, login history and lockout requests are separate sources. Enable each source you want to read; their counts are never combined."
+msgstr "WAF・ログイン履歴・ロックアウト中のアクセスは別々の取得元です。読み込みたいものを個別に有効にしてください。件数は合算しません。"

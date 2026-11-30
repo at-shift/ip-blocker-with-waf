@@ -17,6 +17,8 @@ jobs:
         run: php tests/admin-flow.php
       - name: Observation block status checks
         run: php tests/observations.php
+      - name: Login source checks
+        run: php tests/logins.php
       - name: Legacy GitHub updater checks
         run: php tests/updater.php
       - name: Translation checks

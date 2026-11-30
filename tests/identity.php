@@ -2,8 +2,9 @@
 /** Submission naming changes must not rename saved data or server markers. */
 define( 'ABSPATH', __DIR__ );
 define( 'IP_BLOCKER_WAF_FILE', dirname( __DIR__ ) . '/wordpress-plugin/atshift-ip-blocker.php' );
-define( 'IP_BLOCKER_WAF_VERSION', '1.0.4' );
+define( 'IP_BLOCKER_WAF_VERSION', '1.1.0' );
 $menu = array(); $assets = array(); $checks = 0;
+function __( $value, $domain = '' ) { return $value; }
 function add_menu_page( ...$args ) { $GLOBALS['menu'] = $args; }
 function current_user_can( $cap ) { return 'manage_options' === $cap; }
 function wp_enqueue_style( ...$args ) { $GLOBALS['assets'][] = $args; }
@@ -22,7 +23,7 @@ IP_Blocker_WAF_Admin::assets( 'toplevel_page_ip-blocker-with-waf' );
 identity_check( array() === $assets, 'old menu hook does not enqueue assets' );
 IP_Blocker_WAF_Admin::assets( 'toplevel_page_atshift-ip-blocker' );
 identity_check( 2 === count( $assets ) && false !== strpos( $assets[0][1], '/atshift-ip-blocker/assets/' ), 'new menu hook loads matching assets' );
-$url = new ReflectionMethod( 'IP_Blocker_WAF_Admin', 'url' ); $url->setAccessible( true );
+$url = new ReflectionMethod( 'IP_Blocker_WAF_Admin', 'url' ); if ( PHP_VERSION_ID < 80100 ) { $url->setAccessible( true ); }
 identity_check( false !== strpos( $url->invoke( null, 'rules' ), 'page=atshift-ip-blocker&tab=rules' ), 'navigation uses new slug' );
 $settings = IP_Blocker_WAF_Admin::settings();
 identity_check( $settings['editing'] && 50 === $settings['threshold'] && 30 === $settings['minutes'] && '9.9.9.9' === $settings['protected'] && array( 'cloudsecure' ) === $settings['sources'], 'existing saved settings are retained' );

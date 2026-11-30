@@ -1,6 +1,6 @@
 <?php
 /** Run only on an isolated install: wp eval-file tests/wordpress-release.php. */
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! in_array( DB_NAME, array( 'ipbw_release_20261028', 'ipbw_guidance_20261103' ), true ) ) {
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! in_array( DB_NAME, array( 'ipbw_release_20261028', 'ipbw_guidance_20261103', 'ipbw_login_20261130' ), true ) ) {
 	throw new RuntimeException( 'Use the isolated release fixture database.' );
 }
 $GLOBALS['ipbw_release_checks'] = 0;
@@ -13,7 +13,7 @@ function release_check( $ok, $label ) {
 try {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	$data = get_plugin_data( IP_BLOCKER_WAF_FILE, false, false );
-	release_check( '1.0.4' === $data['Version'] && 'atshift IP Blocker' === $data['Name'] && 'atshift-ip-blocker' === $data['TextDomain'], 'WordPress plugin metadata' );
+	release_check( '1.1.0' === $data['Version'] && 'atshift IP Blocker' === $data['Name'] && 'atshift-ip-blocker' === $data['TextDomain'], 'WordPress plugin metadata' );
 	release_check( empty( $data['UpdateURI'] ) && ! class_exists( 'IP_Blocker_WAF_Updater', false ), 'official update route only' );
 	wp_set_current_user( 1 );
 	$_SERVER['REQUEST_METHOD'] = 'GET';
@@ -34,7 +34,7 @@ try {
 		foreach ( array( 'observations', 'connections', 'rules' ) as $tab ) {
 			$_GET = array( 'tab' => $tab );
 			ob_start(); IP_Blocker_WAF_Admin::render(); $html = ob_get_clean();
-			release_check( false !== strpos( $html, $label ) && false !== strpos( $html, 'v1.0.4' ), $locale . ' renders ' . $tab );
+			release_check( false !== strpos( $html, $label ) && false !== strpos( $html, 'v1.1.0' ), $locale . ' renders ' . $tab );
 		}
 		$preview_method = new ReflectionMethod( IP_Blocker_WAF_Admin::class, 'render_preview' );
 		if ( PHP_VERSION_ID < 80100 ) { $preview_method->setAccessible( true ); }
